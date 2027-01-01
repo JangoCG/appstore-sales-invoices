@@ -1,6 +1,7 @@
 # Personal data and generated artifacts
 *.csv
 *.pdf
+!examples/sample-invoice.pdf
 *.zip
 *.json
 !examples/report.csv

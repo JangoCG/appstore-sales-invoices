@@ -11,6 +11,7 @@ def git(*args):
 
 # Reviewed fixtures and binary assets. A change requires explicit review.
 PINNED = {
+    "examples/sample-invoice.pdf": "131ed83279ad98d6c9874410262c973bd80f5fb50775e8e847c1d42b6095b26b",
     "examples/config.json": "3ca36b0acfdb8866dbe732f1df06ab176b79c821b161d4f6d22ee5d6126993ae",
     "examples/report.csv": "a7b3d9c27c2223e9981698c31cd30ea074001362ffc8eeba0cdd3bdfeb41d032",
     "fonts/Inter-Medium.ttf": "227e263f4d8863f0ca38b6283d9eba36a5cd59b5e7e2b185fe51fee988b8db4d",

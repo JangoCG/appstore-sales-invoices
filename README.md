@@ -1,8 +1,14 @@
 # App Store Sales Invoices
 
-Generate a one-page pro forma invoice for your App Store sales from an Apple App Store Connect payout CSV. The CLI runs offline. English and German are built in.
+## Why this exists
 
-[Deutsch](#deutsch) · [Translations](#translations)
+Your bank statement shows a single €58 payment from Apple in May. Your March App Store report lists €40 in European earnings and $20 in US earnings. How do you show your bookkeeper that these figures match?
+
+In this example, Apple converted $20 to €18 at 0.90 EUR per USD. That explains the €58 deposit. The CSV contains the exchange rate and regional amounts. The payment date and transaction ID come from the payout details in App Store Connect.
+
+This offline CLI checks the figures and puts them together in a one-page pro forma PDF in English or German. Keep it with the original CSV as an internal record of a payment you already received.
+
+**[View the sample invoice (PDF)](examples/sample-invoice.pdf)** · [Source CSV](examples/report.csv) · [Deutsch](#deutsch) · [Translations](#translations)
 
 ## Try it
 
@@ -15,7 +21,7 @@ bin/appstore-invoice examples/report.csv --config examples/config.json --lang en
 bin/appstore-invoice examples/report.csv --config examples/config.json --lang de --output-dir out/de
 ```
 
-The example is fictional. It pays EUR 40.00 plus USD 20.00 at 0.90000 EUR/USD, for EUR 58.00 total. Both language versions refer to the same payment. Existing PDFs are never overwritten.
+All sample data is fictional. Both language versions refer to the same payment. Existing PDFs are never overwritten.
 
 ## Use your own data
 
@@ -41,7 +47,19 @@ Copy `locales/en.json`, translate the text and all twelve month names, and prese
 
 ## Deutsch
 
-Die CLI erstellt aus einem englischen Apple-Monatsbericht einen internen Pro-forma-Beleg. Die Beispieldaten sind erfunden. Die Ausgabe bleibt lokal. Mit Go ab 1.25 im Projektordner starten.
+### Warum gibt es dieses Tool?
+
+Im Mai gehen 58 € von Apple auf deinem Konto ein. Im Märzbericht stehen 40 € für Europa und 20 US-Dollar für die USA. Wie erklärst du deiner Buchhaltung, dass die Beträge zusammenpassen?
+
+Im Beispiel hat Apple die 20 US-Dollar zum Kurs von 0,90 EUR je USD in 18 € umgerechnet. Zusammen mit den 40 € aus Europa ergibt das die Auszahlung von 58 €. Die Beträge und den Wechselkurs liest die CLI aus der englischen CSV. Zahlungsdatum und Transaktionsnummer ergänzt du aus den Auszahlungsdetails in App Store Connect.
+
+Die CLI prüft die Beträge und erstellt lokal einen einseitigen Pro-forma-Beleg auf Deutsch oder Englisch. Bewahre ihn zusammen mit der Original-CSV auf. Die Zahlung ist bereits eingegangen.
+
+**[Beispielbeleg öffnen (PDF, Englisch)](examples/sample-invoice.pdf)** · [Zugehörige CSV](examples/report.csv)
+
+### Ausprobieren
+
+Alle Beispieldaten sind fiktiv. Mit Go ab 1.25 im Projektordner starten.
 
 ```sh
 go build -trimpath -o bin/appstore-invoice .
