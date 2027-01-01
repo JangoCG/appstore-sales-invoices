@@ -1,0 +1,35 @@
+title = "App Store Sales Invoices"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-home-path"
+description = "Local user home directory"
+regex = '''/([Uu]sers|home)/[[:alnum:]_.-]+/'''
+
+[[rules]]
+id = "german-iban"
+description = "German bank account number"
+regex = '''(?i)\bDE(?:[ -]?[0-9]){20}\b'''
+
+[[rules]]
+id = "german-tax-number"
+description = "German VAT identification number"
+regex = '''(?i)\bDE[0-9]{9}\b'''
+[[rules.allowlists]]
+regexes = ['''^DE000000000$''']
+
+[[rules]]
+id = "masked-payout-account"
+description = "Masked payout account"
+regex = '''\*{4}[0-9]{4}\b'''
+[[rules.allowlists]]
+regexes = ['''^\*{4}0000$''']
+
+[[rules]]
+id = "email-address"
+description = "Personal email address"
+regex = '''(?i)\b[\w.%+-]+@[\w.-]+\.[a-z]{2,}\b'''
+[[rules.allowlists]]
+regexes = ['''(?i)@(users\.noreply\.github\.com|example\.(com|org|net))$''']

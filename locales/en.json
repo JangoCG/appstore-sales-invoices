@@ -1,0 +1,21 @@
+{
+  "months": ["January","February","March","April","May","June","July","August","September","October","November","December"],
+  "decimal": ".", "group": ",", "date": "{yyyy}-{mm}-{dd}",
+  "regions": {"EU":"European Union","US":"United States","AU":"Australia"},
+  "title": "Pro forma invoice", "number": "Document number", "period": "Reporting month",
+  "paid": "Payment date", "transaction": "Transaction ID", "vat": "VAT ID",
+  "intro": "Apple App Store sales for {period}.",
+  "region": "Sales region", "units": "Units", "sales": "Earnings (EUR)", "payout": "Payout (EUR)",
+  "sum": "Total earnings", "difference": "Difference per Apple report", "total": "Amount paid",
+  "note": "For internal records only. Already paid.",
+  "reverse": ["For EU sales, the recipient accounts for VAT under the reverse charge mechanism", "in accordance with Article 196 of Council Directive 2006/112/EC."],
+  "usage": "Generate an internal pro forma invoice from an English Apple payout report.",
+  "config": "Private JSON configuration path", "language": "Language code or path to a translation file",
+  "output": "Output directory", "preview": "Validate without writing a file", "json": "Machine-readable JSON output",
+  "paymentDate": "Payment date (YYYY-MM-DD)", "transactionId": "Apple transaction ID",
+  "created": "Created", "checked": "Validated", "invalid": "Invalid Apple report or configuration",
+  "bankError": "Payout account does not match", "sumError": "Payout total does not match",
+  "paymentError": "Missing or inconsistent payment details", "regionError": "Unknown or duplicate region",
+  "rateError": "Exchange rate and payout do not match", "layoutError": "Text does not fit on the page or contains unsupported characters",
+  "exists": "Output file already exists", "help": "Show help"
+}

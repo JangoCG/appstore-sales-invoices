@@ -1,0 +1,14 @@
+{
+  "supplier": ["Example Studio", "Musterweg 1", "12345 Musterstadt", "VAT ID DE000000000"],
+  "reverse_charge_eu": true,
+  "bank": "EXAMPLE BANK-****0000",
+  "regions": {"Euro-Zone (EUR)": "EU", "Americas (USD)": "US", "Australia (AUD)": "AU"},
+  "addresses": {
+    "EU": ["Example Europe Ltd.", "Sample Street 1", "Dublin", "Ireland", "VAT ID: IE0000000X"],
+    "US": ["Example USA Inc.", "100 Example Avenue", "Example City, CA 00000", "USA"],
+    "AU": ["Example Australia Pty Ltd.", "Example Road 3", "Sydney NSW 2000", "Australia"]
+  },
+  "payments": {
+    "2025-03": {"date": "2025-05-02", "id": "100000001", "eur": {"EU": "40.00", "US": "18.00"}}
+  }
+}

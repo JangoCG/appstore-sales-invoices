@@ -1,0 +1,21 @@
+{
+  "months": ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
+  "decimal": ",", "group": ".", "date": "{dd}.{mm}.{yyyy}",
+  "regions": {"EU":"Europäische Union","US":"USA","AU":"Australien"},
+  "title": "Pro-forma-Rechnung", "number": "Belegnummer", "period": "Abrechnungsmonat",
+  "paid": "Ausgezahlt am", "transaction": "Transaktionsnr.", "vat": "USt-IdNr.",
+  "intro": "Abrechnung der Verkäufe im Apple App Store für {period}.",
+  "region": "Vertriebsregion", "units": "Stück", "sales": "Erlös (EUR)", "payout": "Auszahlung (EUR)",
+  "sum": "Erlöse gesamt", "difference": "Differenz laut Apple-Bericht", "total": "Auszahlungsbetrag",
+  "note": "Interner Beleg. Der Betrag wurde bereits ausgezahlt.",
+  "reverse": ["Für EU-Umsätze gilt die Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge)", "gemäß Art. 196 der Richtlinie 2006/112/EG."],
+  "usage": "Erzeugt einen internen Pro-forma-Beleg aus einem englischen Apple-Zahlungsbericht.",
+  "config": "Pfad zur privaten JSON-Konfiguration", "language": "Sprache oder Pfad zu einer Sprachdatei",
+  "output": "Ausgabeordner", "preview": "Daten prüfen, ohne eine Datei zu schreiben", "json": "Maschinenlesbare JSON-Ausgabe",
+  "paymentDate": "Zahlungsdatum (JJJJ-MM-TT)", "transactionId": "Apple-Transaktionsnummer",
+  "created": "Erstellt", "checked": "Geprüft", "invalid": "Ungültiger Apple-Bericht oder fehlerhafte Konfiguration",
+  "bankError": "Das Auszahlungskonto stimmt nicht überein", "sumError": "Die Auszahlungssumme stimmt nicht überein",
+  "paymentError": "Zahlungsdaten fehlen oder widersprechen der Konfiguration", "regionError": "Unbekannte oder doppelte Region",
+  "rateError": "Wechselkurs und Auszahlung passen nicht zusammen", "layoutError": "Text passt nicht auf das Blatt oder enthält nicht unterstützte Zeichen",
+  "exists": "Ausgabedatei existiert bereits", "help": "Hilfe anzeigen"
+}
