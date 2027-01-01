@@ -11,11 +11,11 @@ import (
 	"golang.org/x/text/encoding/charmap"
 )
 
-// DIN 5008 form B. Coordinates in millimetres, type and line weights in points.
+// A4 page. Coordinates in millimetres, type and line weights in points.
 const (
 	mm      = 72 / 25.4
 	ink     = 0.095
-	muted   = 0.45
+	muted   = 0.36
 	regular = 0
 	medium  = 1
 	semi    = 2
@@ -97,64 +97,49 @@ func render(r report, c config, l locale) ([]byte, error) {
 	month, _ := strconv.Atoi(r.Period[5:])
 	period := l.Months[month-1] + " " + r.Period[:4]
 	paid := strings.NewReplacer("{yyyy}", r.Date[:4], "{mm}", r.Date[5:7], "{dd}", r.Date[8:]).Replace(t["date"])
-	for _, y := range []float64{105, 148.5, 210} {
-		end := 9.0
-		if y == 148.5 {
-			end = 11
-		}
-		p.line(y, 5, end, 0.635, 0.2*mm)
-	}
-	p.text(25, 20.25, name, 11, semi, ink, 165)
-	multiple := len(r.Order) > 1
-	var recipient []string
-	addresses := map[string][]string{}
-	for _, k := range r.Order {
-		for _, s := range c.Addresses[k] {
-			if strings.TrimSpace(s) == "" {
-				return nil, l.err("invalid")
-			}
-			addresses[k] = append(addresses[k], strings.Replace(s, "VAT ID:", t["vat"], 1))
-		}
-		if multiple {
-			recipient = append(recipient, addresses[k][0])
-		} else {
-			recipient = addresses[k]
-		}
-	}
-	shortCity, _, _ := strings.Cut(city, ", ")
-	p.text(25, 59, strings.Join([]string{name, street, shortCity}, " · "), 6.5, regular, muted, 80)
-	step := min(4.85, 22.5/float64(max(1, len(recipient)-1)))
-	for i, line := range recipient {
-		weight := regular
-		if multiple || i == 0 {
-			weight = medium
-		}
-		p.text(25, 66.3+float64(i)*step, line, 9.5, weight, ink, 80)
-	}
+	p.text(25, 23, t["title"], 17, semi, ink, 102)
+	p.text(25, 31, strings.ReplaceAll(t["intro"], "{period}", period), 10, regular, muted, 105)
+	p.text(190, 23, l.money(r.EUR)+" EUR", 17, semi, ink, -60)
+	p.text(190, 31, t["total"], 10, regular, muted, -60)
+	p.text(25, 53.1, name, 11, semi, ink, 86)
+	p.text(25, 59.1, street, 9, regular, ink, 86)
+	p.text(25, 65.1, city, 9, regular, ink, 86)
+	p.text(25, 71.1, strings.Replace(vat, "VAT ID ", t["vat"]+" ", 1), 8.5, regular, muted, 86)
 	for i, pair := range [][2]string{{"number", r.Number}, {"period", period}, {"paid", paid}, {"transaction", r.Transaction}} {
-		y := 53.1 + float64(i)*4.62
-		p.text(125, y, t[pair[0]], 8, regular, muted, 30)
-		p.text(157, y, pair[1], 8, regular, ink, 35)
+		y := 53.1 + float64(i)*6
+		p.text(118, y, t[pair[0]], 8.5, regular, muted, 35)
+		p.text(190, y, pair[1], 8.5, medium, ink, -36)
 	}
-	p.text(25, 104.1, t["title"], 17, semi, ink, 165)
-	p.text(25, 115.3, strings.ReplaceAll(t["intro"], "{period}", period), 9, regular, ink, 165)
-	p.text(25, 125.5, t["region"], 8, regular, muted, 85)
-	p.text(126, 125.5, t["units"], 8, regular, muted, -14)
-	p.text(156, 125.5, t["sales"], 8, regular, muted, -28)
-	p.text(190, 125.5, t["payout"], 8, regular, muted, -32)
-	y := 128.7
-	p.line(y, 25, 190, ink, 0.5)
+	p.text(25, 92, t["region"], 8, regular, muted, 85)
+	p.text(126, 92, t["units"], 8, regular, muted, -14)
+	p.text(156, 92, t["sales"], 8, regular, muted, -28)
+	p.text(190, 92, t["payout"], 8, regular, muted, -32)
+	lineStep := 4.75
+	if len(r.Order) == 3 {
+		lineStep = 4
+	}
+	y := 96.0
+	p.line(y, 25, 190, 0.65, 0.6)
 	for _, key := range r.Order {
 		g := r.Groups[key]
-		y += 5.5
-		p.text(25, y, l.Regions[key], 9, regular, ink, 76)
+		y += 7
+		p.text(25, y, l.Regions[key], 10, semi, ink, 76)
 		p.text(126, y, strconv.FormatInt(g.Units, 10), 9, regular, ink, -23)
 		p.text(156, y, l.money(g.Sales), 9, regular, ink, -28)
-		p.text(190, y, l.money(g.EUR), 9, regular, ink, -32)
-		var details []string
-		if multiple {
-			addr := addresses[key]
-			details = append(details, addr[0])
+		p.text(190, y, l.money(g.EUR), 9, medium, ink, -32)
+		var addr []string
+		for _, line := range c.Addresses[key] {
+			if strings.TrimSpace(line) == "" {
+				return nil, l.err("invalid")
+			}
+			addr = append(addr, strings.Replace(line, "VAT ID:", t["vat"], 1))
+		}
+		if len(addr) == 0 {
+			return nil, l.err("invalid")
+		}
+		details := addr
+		if len(r.Order) > 1 {
+			details = []string{addr[0]}
 			addr = addr[1:]
 			if len(addr) == 3 {
 				details = append(details, strings.Join(addr, " · "))
@@ -171,42 +156,38 @@ func render(r report, c config, l locale) ([]byte, error) {
 			}
 		}
 		for _, s := range details {
-			y += 3.85
-			p.text(25, y, s, 7.5, regular, muted, 96)
+			y += lineStep
+			p.text(25, y, s, 8, regular, muted, 96)
 		}
-		y += 3.15
+		y += 5
 		p.line(y, 25, 190, 0.895, 0.5)
 	}
-	total := func(key string, value cents, face int, gray float64) {
-		p.text(102, y, t[key], 9, face, gray, 48)
-		p.text(190, y, l.money(value)+" EUR", 9, face, ink, -38)
-	}
-	y += 7
-	total("sum", r.Sales, regular, muted)
 	if delta := r.EUR - r.Sales; delta != 0 {
-		y += 5.5
-		total("difference", delta, regular, muted)
+		y += 7
+		p.text(102, y, t["sum"], 9, regular, muted, 48)
+		p.text(190, y, l.money(r.Sales)+" EUR", 9, regular, ink, -38)
+		y += 6
+		p.text(102, y, t["difference"], 9, regular, muted, 48)
+		p.text(190, y, l.money(delta)+" EUR", 9, regular, ink, -38)
+		y += 4
+		p.line(y, 102, 190, 0.65, 0.6)
 	}
-	y += 4
-	p.line(y, 102, 190, ink, 0.5)
-	y += 6
-	total("total", r.EUR, semi, ink)
-	y += 12
-	p.text(25, y, t["note"], 9, regular, ink, 165)
+	y += 9
+	p.text(102, y, t["total"], 11, semi, ink, 45)
+	p.text(190, y, l.money(r.EUR)+" EUR", 11, semi, ink, -41)
+	y += 13
+	p.line(y, 25, 190, 0.82, 0.5)
+	y += 8
+	p.text(25, y, t["note"], 9, medium, ink, 165)
 	if r.Groups["EU"] != nil && c.ReverseChargeEU != nil && *c.ReverseChargeEU {
-		y += 2.9
+		y += 8
 		for _, s := range l.Reverse {
 			y += 4.1
 			p.text(25, y, s, 8, regular, muted, 165)
 		}
 	}
-	p.text(25, 277, name, 7, regular, ink, 45)
-	p.text(25, 280.7, street, 7, regular, muted, 45)
-	p.text(25, 284.4, city, 7, regular, muted, 45)
-	p.text(94, 277, strings.Replace(vat, "VAT ID ", t["vat"]+" ", 1), 7, regular, muted, 45)
-	p.text(141, 277, "App Store Connect", 7, regular, muted, 49)
-	p.text(141, 280.7, "Payments and Financial Reports", 7, regular, muted, 49)
-	p.text(190, 284.4, "1 / 1", 7, regular, muted, -20)
+	p.text(25, 280, "App Store Connect · Payments and Financial Reports", 8, regular, muted, 110)
+	p.text(190, 280, r.Number, 8, regular, muted, -50)
 	if p.err != nil || y > 266 {
 		return nil, l.err("layoutError")
 	}

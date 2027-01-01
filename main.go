@@ -1,4 +1,4 @@
-// Command appstore-invoice renders a local pro forma invoice from an Apple payout CSV.
+// Command appstore-sales-invoices renders a local pro forma invoice from an Apple payout CSV.
 package main
 
 import (
@@ -129,7 +129,7 @@ func run(args []string, out io.Writer) error {
 	var settings, dir, date, tx string
 	var dry, machine bool
 	cmd := &cobra.Command{
-		Use: "appstore-invoice REPORT.csv --config CONFIG.json", Short: t["usage"], SilenceUsage: true, SilenceErrors: true,
+		Use: filepath.Base(os.Args[0]) + " REPORT.csv --config CONFIG.json", Short: t["usage"], SilenceUsage: true, SilenceErrors: true,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) != 1 || settings == "" {
 				return errors.New(cmd.Use)

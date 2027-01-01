@@ -52,10 +52,10 @@ func TestLanguages(t *testing.T) {
 				t.Fatal(err)
 			}
 			var result struct {
-				Path, EUR string
-				Dry       bool `json:"dry_run"`
+				Path, EUR, Period, Transaction string
+				Dry                            bool `json:"dry_run"`
 			}
-			if json.Unmarshal(out.Bytes(), &result) != nil || result.EUR != "58.00" || !result.Dry {
+			if json.Unmarshal(out.Bytes(), &result) != nil || result.EUR != "58.00" || result.Period != "2025-03" || result.Transaction != "100000001" || !result.Dry {
 				t.Fatal(out.String())
 			}
 			if _, err := os.Stat(result.Path); !os.IsNotExist(err) {
@@ -82,6 +82,37 @@ func TestLanguages(t *testing.T) {
 			}
 			if err := run(args, &out); err == nil {
 				t.Error("overwrote a file")
+			}
+		})
+	}
+}
+
+func TestPayoutWithAdjustment(t *testing.T) {
+	c, src, _ := example(t)
+	c.Payments = nil
+	src = strings.Replace(src, `"20.00","0.90000","18.00"`, `"19.00","0.90000","17.10"`, 1)
+	src = strings.Replace(src, "58.00 EUR", "57.10 EUR", 1)
+	for _, tc := range []struct{ lang, earned, difference, paid string }{
+		{"en", "58.00 EUR", "-0.90 EUR", "57.10 EUR"},
+		{"de", "58,00 EUR", "-0,90 EUR", "57,10 EUR"},
+	} {
+		t.Run(tc.lang, func(t *testing.T) {
+			l, err := loadLocale(tc.lang)
+			if err != nil {
+				t.Fatal(err)
+			}
+			r, err := readReport(strings.NewReader(src), c, l, "2025-05-02", "100000001")
+			if err != nil {
+				t.Fatal(err)
+			}
+			data, err := render(r, c, l)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, s := range []string{tc.earned, tc.difference, tc.paid, r.Transaction, l.Labels["note"]} {
+				if !hasText(data, s) {
+					t.Errorf("missing %q", s)
+				}
 			}
 		})
 	}

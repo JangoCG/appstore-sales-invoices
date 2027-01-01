@@ -2,6 +2,7 @@
 *.csv
 *.pdf
 !examples/sample-invoice.pdf
+!examples/sample-invoice-de.pdf
 *.zip
 *.json
 !examples/report.csv
