@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -17,6 +18,19 @@ import (
 
 //go:embed locales/*.json fonts/*.ttf fonts/metrics.json fonts/OFL.txt
 var assets embed.FS
+
+// Release archives and Homebrew set this at build time.
+var version string
+
+func cliVersion() string {
+	if version != "" {
+		return version
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" {
+		return strings.TrimPrefix(info.Main.Version, "v")
+	}
+	return "(devel)"
+}
 
 type locale struct {
 	Months  []string
@@ -184,6 +198,7 @@ func run(args []string, out io.Writer) error {
 			return err
 		},
 	}
+	cmd.Version = cliVersion()
 	cmd.SetOut(out)
 	cmd.SetArgs(args)
 	cmd.SetUsageTemplate("{{.Use}}\n\n{{.LocalFlags.FlagUsages}}")

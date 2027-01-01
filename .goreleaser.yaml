@@ -1,0 +1,67 @@
+version: 2
+project_name: appstore-sales-invoices
+builds:
+  - &cli
+    id: cli
+    main: .
+    binary: appstore-sales-invoices
+    env: [CGO_ENABLED=0]
+    goos: [linux, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath, -mod=readonly]
+    ldflags: ['-s -w -X main.version={{ .Version }}']
+  - <<: *cli
+    id: mac
+    goos: [darwin]
+    skip: '{{ not (or .IsSnapshot (eq (index .Env "APPLE_RELEASE") "true")) }}'
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}'
+    files:
+      - LICENSE
+      - THIRD_PARTY_NOTICES.md
+      - README.md
+      - fonts/OFL.txt
+      - examples/config.json
+      - examples/report.csv
+
+notarize:
+  macos:
+    - ids: [mac]
+      enabled: '{{ eq (index .Env "APPLE_RELEASE") "true" }}'
+      sign:
+        certificate: '{{ index .Env "MACOS_SIGN_P12" }}'
+        password: '{{ index .Env "MACOS_SIGN_PASSWORD" }}'
+      notarize:
+        issuer_id: '{{ index .Env "MACOS_NOTARY_ISSUER_ID" }}'
+        key_id: '{{ index .Env "MACOS_NOTARY_KEY_ID" }}'
+        key: '{{ index .Env "MACOS_NOTARY_KEY" }}'
+        wait: true
+        timeout: 20m
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+signs:
+  - cmd: cosign
+    artifacts: checksum
+    signature: '${artifact}.bundle'
+    args: [sign-blob, --yes, --new-bundle-format=true, '--bundle=${signature}', '${artifact}']
+release:
+  github:
+    owner: JangoCG
+    name: appstore-sales-invoices
+  prerelease: auto
+  footer: |
+    ## Installation
+    Homebrew builds the CLI locally on macOS and Linux.
+
+        brew install jangocg/tap/appstore-sales-invoices
+
+    With Go 1.25 or newer, run `go install github.com/JangoCG/appstore-sales-invoices@{{ .Tag }}`.
+
+    See the [installation and verification guide](https://github.com/JangoCG/appstore-sales-invoices/blob/{{ .Tag }}/README.md#get-started).

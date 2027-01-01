@@ -38,6 +38,13 @@ func hasText(data []byte, text string) bool {
 	return err == nil && bytes.Contains(data, []byte(fmt.Sprintf("%x", encoded)))
 }
 
+func TestVersion(t *testing.T) {
+	var out bytes.Buffer
+	if err := run([]string{"--version"}, &out); err != nil || !strings.HasSuffix(out.String(), "version "+cliVersion()+"\n") {
+		t.Fatalf("version without a report: %q, %v", out.String(), err)
+	}
+}
+
 func TestLanguages(t *testing.T) {
 	for _, test := range []struct{ lang, title, month, amount, date string }{
 		{"en", "Pro forma invoice", "March 2025", "58.00 EUR", "2025-05-02"},

@@ -24,7 +24,7 @@ HISTORICAL = {
     ("f81bc9f73f8a51fba349a727cd10fa67e63c1672", "examples/sample-invoice.pdf"):
         "131ed83279ad98d6c9874410262c973bd80f5fb50775e8e847c1d42b6095b26b",
 }
-TEXT = {".gitignore", ".gitattributes", ".gitleaks.toml", "go.mod", "go.sum",
+TEXT = {".goreleaser.yaml", ".gitignore", ".gitattributes", ".gitleaks.toml", "go.mod", "go.sum",
         ".githooks/pre-commit", ".githooks/pre-push", "scripts/check-privacy",
         "fonts/metrics.json", "fonts/OFL.txt", "LICENSE", "Makefile"}
 

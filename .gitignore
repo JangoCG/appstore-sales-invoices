@@ -58,3 +58,6 @@ config/
 belege/
 dist/
 /appstore-invoice
+/appstore-sales-invoices
+*.p8
+*.keychain-db

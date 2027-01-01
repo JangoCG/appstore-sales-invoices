@@ -10,6 +10,29 @@ Choose English or German. Everything runs locally, with no uploads or API keys.
 
 ## Get started
 
+### Homebrew on macOS and Linux
+
+```sh
+brew install jangocg/tap/appstore-sales-invoices
+appstore-sales-invoices --version
+```
+
+Homebrew builds the tagged source with Go as a build dependency. Use `brew upgrade jangocg/tap/appstore-sales-invoices` to update.
+
+### Release downloads
+
+Choose your OS and CPU on the [releases page](https://github.com/JangoCG/appstore-sales-invoices/releases/latest). Archives include the CLI, a sample CSV and a fictional configuration. Windows users can extract the ZIP and run `appstore-sales-invoices.exe --help` in PowerShell with the executable on their PATH. macOS downloads are published only after Developer ID signing and Apple notarization. If none are available, use Homebrew.
+
+To install a release archive on Linux or macOS into `~/.local/bin`, run the [installer](scripts/install.sh) from the checkout. It checks SHA-256 before extraction and verifies notarization on macOS.
+
+```sh
+bash scripts/install.sh
+```
+
+To verify a downloaded archive's GitHub build provenance, run `gh attestation verify <archive> --repo JangoCG/appstore-sales-invoices` for files listed in `checksums.txt`. A separately signed Mac build uses `checksums-macos.txt` and Apple's notarization service.
+
+### Go
+
 Install with Go 1.25 or later. Make sure your Go binary directory is on your `PATH`.
 
 ```sh
@@ -120,3 +143,7 @@ Use a GitHub noreply address for public commits if you want to keep your email p
 Hooks must be enabled in every clone. GitHub Actions repeats the checks after
 upload. Automated checks cannot recognize every personal detail. Read the staged
 diff and check author metadata before pushing.
+
+## Releases and licensing
+
+See [RELEASING.md](RELEASING.md) for the release process. The CLI is distributed under the [MIT License](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) and [Inter font license](fonts/OFL.txt) for bundled components.
